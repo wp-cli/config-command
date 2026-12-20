@@ -170,7 +170,6 @@ Feature: Refresh the salts in the wp-config.php file
       {LOGGED_IN_SALT_ORIG}
       """
 
-  @require-php-7.0
   Scenario: Force adding missing salts to shuffle
     Given a WP install
     When I run `wp config shuffle-salts`
