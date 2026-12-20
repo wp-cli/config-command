@@ -94,7 +94,6 @@ Feature: Create a wp-config file
       Constant WP_DEBUG already defined
       """
 
-  @require-wp-4.0
   Scenario: No wp-config.php and WPLANG
     Given an empty directory
     And WP files
