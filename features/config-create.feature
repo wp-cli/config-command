@@ -290,7 +290,6 @@ Feature: Create a wp-config file
       define( 'DB_HOST', 'localhost:{SOCKET}' );
       """
 
-  @require-php-7.0
   Scenario: Configure with salts generated
     Given an empty directory
     And WP files
