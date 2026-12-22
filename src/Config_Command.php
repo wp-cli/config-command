@@ -1326,7 +1326,7 @@ class Config_Command extends WP_CLI_Command {
 		try {
 			$config_transformer = new WPConfigTransformer( $path );
 			foreach ( $secret_keys as $key => $value ) {
-				$is_updated = $config_transformer->update( 'constant', $key, (string) $value );
+				$is_updated = $config_transformer->update( 'constant', $key, $value );
 				if ( $is_updated ) {
 					++$successes;
 				} else {
