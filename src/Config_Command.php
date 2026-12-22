@@ -761,7 +761,7 @@ class Config_Command extends WP_CLI_Command {
 		$wp_config_includes       = array_diff( get_included_files(), $wp_cli_original_includes );
 		$wp_config_includes_array = [];
 
-		foreach ( $wp_config_includes as $name => $value ) {
+		foreach ( $wp_config_includes as $value ) {
 			$wp_config_includes_array[] = [
 				'name'  => basename( $value ),
 				'value' => $value,
@@ -1050,9 +1050,6 @@ class Config_Command extends WP_CLI_Command {
 		 */
 		$type = Utils\get_flag_value( $assoc_args, 'type', 'all' );
 
-		/**
-		 * @var array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before', add: bool} $options
-		 */
 		$options = $this->parse_config_transformer_options( $assoc_args );
 
 		// update command always adds if not exists, so we set the 'add' option to true
@@ -1326,7 +1323,7 @@ class Config_Command extends WP_CLI_Command {
 		try {
 			$config_transformer = new WPConfigTransformer( $path );
 			foreach ( $secret_keys as $key => $value ) {
-				$is_updated = $config_transformer->update( 'constant', $key, (string) $value );
+				$is_updated = $config_transformer->update( 'constant', $key, $value );
 				if ( $is_updated ) {
 					++$successes;
 				} else {
@@ -1504,7 +1501,7 @@ class Config_Command extends WP_CLI_Command {
 	 * Gives error the wp-config file not found
 	 *
 	 * @param string $wp_config_file_name Config file name.
-	 * @return void
+	 * @return never
 	 */
 	private function config_file_not_found_error( $wp_config_file_name ) {
 		WP_CLI::error( "'{$wp_config_file_name}' not found.\nEither create one manually or use `wp config create`." );
@@ -1540,16 +1537,16 @@ class Config_Command extends WP_CLI_Command {
 	 * @param array $assoc_args Associative arguments from the command.
 	 * @param array $defaults   Default values for the options.
 	 *
-	 * @return array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before'} Parsed options array.
+	 * @return array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before', add?: bool} Parsed options array.
 	 */
 	private function parse_config_transformer_options( $assoc_args, $defaults = [] ) {
 		/**
-		 * @var array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before'} $options
+		 * @var array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before', add?: bool} $options
 		 */
 		$options = [];
 
 		/**
-		 * @var array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before'} $option_flags
+		 * @var array{raw: bool, anchor?: string, separator?: string, placement?: 'after'|'before', add?: bool} $option_flags
 		 */
 		$option_flags = array_merge(
 			[
