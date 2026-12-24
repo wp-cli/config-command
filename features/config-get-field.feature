@@ -179,7 +179,7 @@ Feature: Get the value of a constant or variable defined in wp-config.php and wp
     Given a WP install
     And a wp-config.php file:
       """
-      $SOMENAME = 'value-a';
+      $SOMENAME = 'value-a'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Intentional: variable must match the uppercase constant name.
       define( 'SOMENAME', 'value-b' );
       require_once ABSPATH . 'wp-settings.php';
       """
@@ -213,7 +213,7 @@ Feature: Get the value of a constant or variable defined in wp-config.php and wp
     Given a WP install
     And a wp-custom-config.php file:
       """
-      $SOMENAME = 'value-a';
+      $SOMENAME = 'value-a'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Intentional: variable must match the uppercase constant name.
       define( 'SOMENAME', 'value-b' );
       require_once ABSPATH . 'wp-settings.php';
       """
