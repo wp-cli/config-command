@@ -258,7 +258,7 @@ Feature: Create a wp-config file
           '/tmp/mysql.sock',
       ];
       foreach ( $locations as $location ) {
-          if ( ! empty( $location ) && file_exists( $location ) ) {
+          if ( file_exists( $location ) ) {
               echo $location;
               exit( 0 );
           }
