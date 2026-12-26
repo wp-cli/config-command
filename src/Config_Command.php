@@ -1240,10 +1240,13 @@ class Config_Command extends WP_CLI_Command {
 	/**
 	 * Refreshes the salts defined in the wp-config.php file.
 	 *
+	 * Changing the salts invalidates all active user sessions and cookies. Note that some plugins also use these constants to encrypt stored data (such as
+	 * API keys or credentials), which will become unreadable after rotation. Back up wp-config.php beforehand so you can restore the previous values if needed.
+	 *
 	 * ## OPTIONS
 	 *
 	 * [<keys>...]
-	 * : One ore more keys to shuffle. If none are provided, this falls back to the default WordPress Core salt keys.
+	 * : One or more keys to shuffle. If none are provided, this falls back to the default WordPress Core salt keys.
 	 *
 	 * [--force]
 	 * : If an unknown key is requested to be shuffled, add it instead of throwing a warning.
