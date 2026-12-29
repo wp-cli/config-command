@@ -1240,8 +1240,16 @@ class Config_Command extends WP_CLI_Command {
 	/**
 	 * Refreshes the salts defined in the wp-config.php file.
 	 *
-	 * Changing the salts invalidates all active user sessions and cookies. Note that some plugins also use these constants to encrypt stored data (such as
-	 * API keys or credentials), which will become unreadable after rotation. Back up wp-config.php beforehand so you can restore the previous values if needed.
+	 * Refreshing the authentication keys and salts (`AUTH_*`, `SECURE_AUTH_*`,
+	 * `LOGGED_IN_*`) invalidates existing authentication cookies and logs users
+	 * out. The exact effect depends on which keys are changed: for example,
+	 * refreshing only `NONCE_KEY` or `NONCE_SALT` invalidates active nonces
+	 * while leaving authentication cookies valid.
+	 *
+	 * Some plugins also use these constants to encrypt stored data, such as API
+	 * keys or credentials, which becomes unreadable if those constants change.
+	 * Back up wp-config.php first so you can restore the previous values if
+	 * needed.
 	 *
 	 * ## OPTIONS
 	 *
