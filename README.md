@@ -573,10 +573,21 @@ Refreshes the salts defined in the wp-config.php file.
 wp config shuffle-salts [<keys>...] [--force] [--config-file=<path>] [--insecure]
 ~~~
 
+Refreshing the authentication keys and salts (`AUTH_*`, `SECURE_AUTH_*`,
+`LOGGED_IN_*`) invalidates existing authentication cookies and logs users
+out. The exact effect depends on which keys are changed: for example,
+refreshing only `NONCE_KEY` or `NONCE_SALT` invalidates active nonces
+while leaving authentication cookies valid.
+
+Some plugins also use these constants to encrypt stored data, such as API
+keys or credentials, which becomes unreadable if those constants change.
+Back up wp-config.php first so you can restore the previous values if
+needed.
+
 **OPTIONS**
 
 	[<keys>...]
-		One ore more keys to shuffle. If none are provided, this falls back to the default WordPress Core salt keys.
+		One or more keys to shuffle. If none are provided, this falls back to the default WordPress Core salt keys.
 
 	[--force]
 		If an unknown key is requested to be shuffled, add it instead of throwing a warning.
